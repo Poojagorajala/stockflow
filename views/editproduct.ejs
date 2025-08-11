@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Product</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      padding: 30px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 25px 35px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    div {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    img {
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>Edit Product Details</h1>
+
+  <form action="/products/update/<%= product.product_id %>" method="POST" enctype="multipart/form-data">
+    <div>
+      <label>Product Name:</label>
+      <input type="text" name="product_name" value="<%= product.product_name %>" required>
+    </div>
+
+    <div>
+      <label>Category:</label>
+      <input type="text" name="category" value="<%= product.category %>" required>
+    </div>
+
+    <div>
+      <label>Region:</label>
+      <input type="text" name="region" value="<%= product.region %>" required>
+    </div>
+
+    <div>
+      <label>Status:</label>
+      <select name="status">
+        <option value="Warehouse" <%= product.status === 'Warehouse' ? 'selected' : '' %>>Warehouse</option>
+        <option value="Dispatched" <%= product.status === 'Dispatched' ? 'selected' : '' %>>Dispatched</option>
+        <option value="In Transit" <%= product.status === 'In Transit' ? 'selected' : '' %>>In Transit</option>
+        <option value="Delivered" <%= product.status === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Quantity:</label>
+      <input type="number" name="quantity" value="<%= product.quantity %>" required>
+    </div>
+
+    <div>
+      <label>Current Image:</label><br>
+      <% if (product.upload_image) { %>
+        <img src="<%= product.upload_image %>" width="100" height="100" alt="Product Image"><br>
+      <% } else { %>
+        <span>No image available</span><br>
+      <% } %>
+    </div>
+
+    <div>
+      <label>Upload New Image:</label>
+      <input type="file" name="file">
+    </div>
+
+    <button type="submit">Update Product</button>
+  </form>
+
+  <a href="/products/all">Back to Products</a>
+</body>
+</html>

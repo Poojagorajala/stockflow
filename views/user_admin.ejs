@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: #fff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    img {
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+
+    a {
+      margin-right: 10px;
+      color: #007BFF;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-top: 1px solid #ccc;
+    }
+
+    .logout-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 15px;
+      background-color: #dc3545;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .logout-link:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+  <h1>Welcome Admin: <%= user.user_name %></h1>
+
+  <h2>Vendors List</h2>
+  <ul>
+    <% vendors.forEach(v => { %>
+      <li><%= v.user_name %> - <%= v.user_email %></li>
+    <% }) %>
+  </ul>
+
+  <h2>All Products</h2>
+  <ul>
+    <% products.forEach(p => { %>
+      <li>
+        <strong><%= p.product_name %></strong><br>
+        Stock: <%= p.quantity %><br>
+        Region: <%= p.region %><br>
+        Status: <%= p.status %><br>
+
+        <% if (p.upload_image) { %>
+          <img src="<%= p.upload_image %>" alt="Product Image" width="100" height="100"><br>
+        <% } else { %>
+          <span>No image is available</span><br>
+        <% } %>
+
+        <a href="/products/update/<%= p.product_id %>">Update</a>
+        <a href="/products/delete/<%= p.product_id %>">Delete</a>
+      </li>
+    <% }) %>
+  </ul>
+
+  <h2>All Orders</h2>
+  <ul>
+    <% orders.forEach(o => { %>
+      <li>Order ID: <%= o.order_id %> - Product ID: <%= o.product_id %> - Status: <%= o.status %></li>
+    <% }) %>
+  </ul>
+
+  <a href="/users/logout" class="logout-link">Logout</a>
+</body>
+</html>

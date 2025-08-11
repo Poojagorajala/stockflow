@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Give Feedback</title>
+</head>
+<body>
+  <h2>Give Feedback for Order #<%= orderId %></h2>
+
+  <form action="/order/feedback/<%= orderId %>" method="POST">
+    <label for="rating">Rating (1 to 5):</label>
+    <input type="number" name="rating" min="1" max="5" required><br><br>
+
+    <label for="comment">Comment:</label><br>
+    <textarea name="comment" rows="4" cols="50" placeholder="Write your feedback" required></textarea><br><br>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+
+  <br>
+  <a href="/orders/all">Back to My Orders</a>
+</body>
+</html>

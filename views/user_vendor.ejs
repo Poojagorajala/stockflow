@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendor Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+      margin: 0;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: #fff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    a {
+      color: #007BFF;
+      text-decoration: none;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-add {
+      display: inline-block;
+      padding: 10px 15px;
+      background-color: #28a745;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    .btn-add:hover {
+      background-color: #218838;
+    }
+
+    .btn-logout {
+      display: inline-block;
+      padding: 10px 15px;
+      background-color: #dc3545;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .btn-logout:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome Vendor: <%= user.user_name %></h1>
+
+  <h2>Product Details</h2>
+  <ul>
+    <% products.forEach(p => { %>
+      <li>
+        <strong><%= p.product_name %></strong><br>
+        Quantity: <%= p.quantity %><br>
+        Category: <%= p.category %><br>
+        Region: <%= p.region %><br>
+        Status: <%= p.status %><br>
+        <a href="/products/update/<%= p.product_id %>">Update</a>
+        <a href="/products/delete/<%= p.product_id %>" onclick="return confirm('Are you sure?')">Delete</a>
+      </li>
+    <% }) %>
+  </ul>
+
+  <a href="/products/create" class="btn-add">Add New Product</a><br><br>
+  <a href="/users/logout" class="btn-logout">Logout</a>
+</body>
+</html>
+
+

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: #fff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    form {
+      margin-top: 10px;
+    }
+
+    label {
+      margin-right: 5px;
+      font-weight: bold;
+    }
+
+    input[type="number"] {
+      padding: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      width: 80px;
+    }
+
+    button {
+      padding: 6px 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .order-block {
+      background-color: #fff;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .logout {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+
+    hr {
+      margin: 20px 0;
+      border: 0;
+      height: 1px;
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome <%= user.user_name %>!</h1>
+
+  <h2>Available Products</h2>
+  <ul>
+    <% products.forEach(p => { %>
+      <li>
+        <strong><%= p.product_name %></strong> - <%= p.category %> - Stock: <%= p.quantity %>
+        <form action="/orders/create" method="POST">
+          <input type="hidden" name="product_id" value="<%= p.product_id %>">
+          
+          <label for="quantity">Quantity:</label>
+          <input type="number" name="quantity" min="1" max="<%= p.quantity %>" required>
+
+          <button type="submit">Order</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+
+  <h2>Your Orders</h2>
+  <% orders.forEach(order => { %>
+    <div class="order-block">
+      <p><strong>Product:</strong> <%= order.product_name %></p>
+      <p><strong>Status:</strong> <%= order.status %></p>
+
+      <% if (order.feedback_message) { %>
+        <p><strong>Feedback:</strong> <%= order.feedback_message %></p>
+        <p><strong>Rating:</strong> <%= order.rating %>/5</p>
+      <% } else { %>
+        <a href="/order/vendorall/<%= order.order_id %>">Leave Feedback</a>
+      <% } %>
+    </div>
+    <hr>
+  <% }) %>
+
+  <a class="logout" href="/users/logout">Logout</a>
+</body>
+</html>
